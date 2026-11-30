@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+	"html/template"
+	"log"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -9,7 +11,18 @@ import (
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	fmt.Fprintf(w, "<h1>Harsh is awesome!</h1>")
+	tpl, err := template.ParseFiles("templates/home.tmpl.html")
+	if err != nil {
+		log.Printf("There was an error parsing the file.")
+		http.Error(w, "There was an error parsing the file.", http.StatusInternalServerError)
+		return
+	}
+
+	err = tpl.Execute(w, nil)
+	if err != nil {
+		log.Printf("There was an error executing the file.")
+		http.Error(w, "There was an error executing the file.", http.StatusInternalServerError)
+	}
 }
 
 func contactHandler(w http.ResponseWriter, r *http.Request) {
