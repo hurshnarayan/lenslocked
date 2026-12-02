@@ -2,11 +2,11 @@ package main
 
 import (
 	"fmt"
-	"html/template"
 	"log"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/hurshnarayan/lenslocked/views"
 )
 
 type User struct {
@@ -18,28 +18,15 @@ type User struct {
 }
 
 func execTemplate(w http.ResponseWriter, filepath string) {
-	user := User{
-		"Christopher",
-		56,
-		"Director",
-		[]int{77, 88, 99},
-		map[string]string{"breed": "labrador"},
-	}
-
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	tpl, err := template.ParseFiles(filepath)
+
+	tpl, err := views.Parse(filepath)
 	if err != nil {
 		log.Printf("There was an error parsing the file.")
 		http.Error(w, "There was an error parsing the file.", http.StatusInternalServerError)
 		return
 	}
-
-	err = tpl.Execute(w, user)
-	if err != nil {
-		log.Printf("There was an error executing the file.")
-		http.Error(w, "There was an error executing the file.", http.StatusInternalServerError)
-		return
-	}
+	tpl.Execute(w, nil)
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
