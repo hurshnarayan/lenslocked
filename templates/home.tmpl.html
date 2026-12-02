@@ -1,1 +1,11 @@
 <h1>Welcome to my boomBoomBase</h1>
+
+<h2>{{.Name}}</h2>
+{{range $key, $value := .Dog}}
+<p>Key: {{$key}}</p>
+<p>Value: {{$value}}</p>
+{{end}} {{if gt (index .Salary 0) 40}}
+<h3>{{index .Salary 0}} > 40. okey dokey!</h3>
+{{else}}
+<p>idioth</p>
+{{end}}

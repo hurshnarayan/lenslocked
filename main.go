@@ -9,7 +9,23 @@ import (
 	"github.com/go-chi/chi/v5"
 )
 
+type User struct {
+	Name   string
+	Age    int
+	Job    string
+	Salary []int
+	Dog    map[string]string
+}
+
 func execTemplate(w http.ResponseWriter, filepath string) {
+	user := User{
+		"Christopher",
+		56,
+		"Director",
+		[]int{77, 88, 99},
+		map[string]string{"breed": "labrador"},
+	}
+
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	tpl, err := template.ParseFiles(filepath)
 	if err != nil {
@@ -18,7 +34,7 @@ func execTemplate(w http.ResponseWriter, filepath string) {
 		return
 	}
 
-	err = tpl.Execute(w, nil)
+	err = tpl.Execute(w, user)
 	if err != nil {
 		log.Printf("There was an error executing the file.")
 		http.Error(w, "There was an error executing the file.", http.StatusInternalServerError)
